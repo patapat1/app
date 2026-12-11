@@ -423,7 +423,11 @@
             var item = items[i];
             var card = document.createElement('article');
             card.className = 'card';
+            var imgHtml = item.image
+              ? '<img src="' + item.image + '" alt="" loading="lazy" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:0.9rem; display:block;" />'
+              : '';
             card.innerHTML =
+              imgHtml +
               '<p class="card-kicker">' + item.date + '</p>' +
               '<h2 style="margin-top:0; font-size:1.15rem;">' + item.title + '</h2>' +
               '<p class="card-desc">' + item.summary + '</p>' +
