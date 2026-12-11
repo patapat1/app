@@ -376,7 +376,144 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./service-worker.js');
       }
+        <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.nav-tab');
+        const panels = document.querySelectorAll('.tab-panel');
+
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-target');
+            tabs.forEach(t => {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+
+            panels.forEach(p => {
+              if (p.id === target) {
+                p.classList.add('is-active');
+                p.removeAttribute('hidden');
+                p.style.display = 'block';
+              } else {
+                p.classList.remove('is-active');
+                p.setAttribute('hidden', '');
+                p.style.display = 'none';
+              }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        // Botón instalar app
+        const installBtn = document.getElementById('install-btn');
+        const iosModal = document.getElementById('ios-modal');
+        const iosClose = document.getElementById('ios-modal-close');
+        let deferredPrompt = null;
+
+        if (installBtn) {
+          installBtn.hidden = false;
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+          });
+          installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              await deferredPrompt.userChoice;
+              deferredPrompt = null;
+            } else if (iosModal) {
+              iosModal.hidden = false;
+            }
+          });
+        }
+        if (iosClose && iosModal) {
+          iosClose.addEventListener('click', () => iosModal.hidden = true);
+        }
+
+        // Copiar correo
+        const copyBtn = document.getElementById('copy-email-btn');
+        const copyLabel = document.getElementById('copy-email-label');
+        if (copyBtn && copyLabel) {
+          copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('pat-apat@pat-apat.org');
+            copyLabel.textContent = '¡Correo copiado!';
+            setTimeout(() => copyLabel.textContent = 'Copiar correo electrónico', 2500);
+          });
+        }
+
+        // Cargar Noticias desde pat-apat.org
+        const newsList = document.getElementById('news-list');
+        const newsStatus = document.getElementById('news-status');
+        const refreshBtn = document.getElementById('refresh-news-btn');
+        const RSS_URL = 'https://pat-apat.org';
+        const PROXY = 'https://rss2json.com' + encodeURIComponent(RSS_URL);
+
+        const FALLBACK_NEWS = [
+          {
+            title: '«¿Y si hubiéramos podido evitarlo?»: las víctimas de tráfico reclaman decisiones que salven vidas',
+            date: 'Actualidad P(A)T',
+            summary: 'La Asociación P(A)T conmemora el Día Mundial en Memoria de las Víctimas de Siniestros de Tráfico reclamando infraestructuras seguras y compromiso político.',
+            link: 'https://pat-apat.org'
+          },
+          {
+            title: 'Vías Restaurativas: diálogo y reparación tras un siniestro vial',
+            date: 'Justicia Restaurativa',
+            summary: 'Encuentros voluntarios y acompañados entre personas afectadas por siniestros de tráfico y causantes para reparar y prevenir.',
+            link: 'https://pat-apat.org'
+          },
+          {
+            title: 'No estás solo: grupo de apoyo al duelo para víctimas de siniestros viales',
+            date: 'Atención a Víctimas',
+            summary: 'Espacio de acompañamiento psicológico online para familiares de personas fallecidas en siniestros de tráfico.',
+            link: 'https://pat-apat.org'
+          }
+        ];
+
+        function renderNews(items, statusText) {
+          if (!newsList) return;
+          newsList.innerHTML = '';
+          if (newsStatus) newsStatus.textContent = statusText;
+          items.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'card';
+            card.innerHTML = `
+              <p class="card-kicker">${item.date}</p>
+              <h2 style="margin-top:0; font-size:1.15rem;">${item.title}</h2>
+              <p class="card-desc">${item.summary}</p>
+              <a class="btn btn-accent" href="${item.link}" target="_blank" rel="noopener noreferrer">Leer noticia completa</a>
+            `;
+            newsList.appendChild(card);
+          });
+        }
+
+        async function loadNews() {
+          if (newsStatus) newsStatus.textContent = 'Cargando noticias de pat-apat.org...';
+          try {
+            const res = await fetch(PROXY);
+            const data = await res.json();
+            if (!data.items || !data.items.length) throw new Error();
+            const items = data.items.slice(0, 6).map(i => ({
+              title: i.title,
+              date: new Date(i.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
+              summary: (i.description || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 175) + '...',
+              link: i.link
+            }));
+            renderNews(items, 'Noticias actualizadas en directo desde pat-apat.org.');
+          } catch {
+            renderNews(FALLBACK_NEWS, 'Noticias destacadas de la Asociación P(A)T.');
+          }
+        }
+
+        if (refreshBtn) refreshBtn.addEventListener('click', loadNews);
+        loadNews();
+      });
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js');
+      }
     </script>
-    <script src="./app.js"></script>
   </body>
 </html>
+
