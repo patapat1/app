@@ -275,22 +275,38 @@
     </main>
 
     <!-- Navegación inferior fija -->
-    <nav class="bottom-nav" role="tablist" aria-label="Secciones principales">
+        <nav class="bottom-nav" role="tablist" aria-label="Secciones principales de P(A)T">
       <button id="tab-ayuda" type="button" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="panel-ayuda" data-target="panel-ayuda">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </svg>
         <span>Ayuda</span>
       </button>
+
       <button id="tab-noticias" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-noticias" data-target="panel-noticias">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" />
+        </svg>
         <span>Noticias</span>
       </button>
+
       <button id="tab-prevencion" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-prevencion" data-target="panel-prevencion">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
         <span>Prevención</span>
       </button>
+
       <button id="tab-colabora" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-colabora" data-target="panel-colabora">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
         <span>Colabora</span>
       </button>
     </nav>
 
-    <!-- Modal iOS -->
     <div id="ios-modal" class="modal-backdrop" hidden>
       <div class="modal-box" role="dialog" aria-modal="true">
         <h2>Instalar en iPhone o iPad</h2>
@@ -303,54 +319,50 @@
       </div>
     </div>
 
-        <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const tabs = document.querySelectorAll('.nav-tab');
-        const panels = document.querySelectorAll('.tab-panel');
+    <script>
+      (function () {
+        var tabs = document.querySelectorAll('.nav-tab');
+        var panels = document.querySelectorAll('.tab-panel');
 
-        tabs.forEach(tab => {
-          tab.addEventListener('click', () => {
-            const target = tab.getAttribute('data-target');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].addEventListener('click', function () {
+            var target = this.getAttribute('data-target');
+            for (var j = 0; j < tabs.length; j++) {
+              tabs[j].classList.remove('is-active');
+              tabs[j].setAttribute('aria-selected', 'false');
+            }
+            this.classList.add('is-active');
+            this.setAttribute('aria-selected', 'true');
 
-            tabs.forEach(t => {
-              t.classList.remove('is-active');
-              t.setAttribute('aria-selected', 'false');
-            });
-            tab.classList.add('is-active');
-            tab.setAttribute('aria-selected', 'true');
-
-            panels.forEach(p => {
-              if (p.id === target) {
-                p.classList.add('is-active');
-                p.removeAttribute('hidden');
-                p.style.display = 'block';
+            for (var k = 0; k < panels.length; k++) {
+              if (panels[k].id === target) {
+                panels[k].classList.add('is-active');
+                panels[k].removeAttribute('hidden');
+                panels[k].style.display = 'block';
               } else {
-                p.classList.remove('is-active');
-                p.setAttribute('hidden', '');
-                p.style.display = 'none';
+                panels[k].classList.remove('is-active');
+                panels[k].setAttribute('hidden', '');
+                panels[k].style.display = 'none';
               }
-            });
-
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
-        });
+        }
 
-        // Botón instalar app
-        const installBtn = document.getElementById('install-btn');
-        const iosModal = document.getElementById('ios-modal');
-        const iosClose = document.getElementById('ios-modal-close');
-        let deferredPrompt = null;
+        var installBtn = document.getElementById('install-btn');
+        var iosModal = document.getElementById('ios-modal');
+        var iosClose = document.getElementById('ios-modal-close');
+        var deferredPrompt = null;
 
         if (installBtn) {
           installBtn.hidden = false;
-          window.addEventListener('beforeinstallprompt', (e) => {
+          window.addEventListener('beforeinstallprompt', function (e) {
             e.preventDefault();
             deferredPrompt = e;
           });
-          installBtn.addEventListener('click', async () => {
+          installBtn.addEventListener('click', function () {
             if (deferredPrompt) {
               deferredPrompt.prompt();
-              await deferredPrompt.userChoice;
               deferredPrompt = null;
             } else if (iosModal) {
               iosModal.hidden = false;
@@ -358,116 +370,48 @@
           });
         }
         if (iosClose && iosModal) {
-          iosClose.addEventListener('click', () => iosModal.hidden = true);
+          iosClose.addEventListener('click', function () {
+            iosModal.hidden = true;
+          });
         }
 
-        // Copiar correo
-        const copyBtn = document.getElementById('copy-email-btn');
-        const copyLabel = document.getElementById('copy-email-label');
+        var copyBtn = document.getElementById('copy-email-btn');
+        var copyLabel = document.getElementById('copy-email-label');
         if (copyBtn && copyLabel) {
-          copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText('pat-apat@pat-apat.org');
-            copyLabel.textContent = '¡Correo copiado!';
-            setTimeout(() => copyLabel.textContent = 'Copiar correo electrónico', 2500);
-          });
-        }
-      });
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./service-worker.js');
-      }
-        <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const tabs = document.querySelectorAll('.nav-tab');
-        const panels = document.querySelectorAll('.tab-panel');
-
-        tabs.forEach(tab => {
-          tab.addEventListener('click', () => {
-            const target = tab.getAttribute('data-target');
-            tabs.forEach(t => {
-              t.classList.remove('is-active');
-              t.setAttribute('aria-selected', 'false');
-            });
-            tab.classList.add('is-active');
-            tab.setAttribute('aria-selected', 'true');
-
-            panels.forEach(p => {
-              if (p.id === target) {
-                p.classList.add('is-active');
-                p.removeAttribute('hidden');
-                p.style.display = 'block';
-              } else {
-                p.classList.remove('is-active');
-                p.setAttribute('hidden', '');
-                p.style.display = 'none';
-              }
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        });
-
-        // Botón instalar app
-        const installBtn = document.getElementById('install-btn');
-        const iosModal = document.getElementById('ios-modal');
-        const iosClose = document.getElementById('ios-modal-close');
-        let deferredPrompt = null;
-
-        if (installBtn) {
-          installBtn.hidden = false;
-          window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-          });
-          installBtn.addEventListener('click', async () => {
-            if (deferredPrompt) {
-              deferredPrompt.prompt();
-              await deferredPrompt.userChoice;
-              deferredPrompt = null;
-            } else if (iosModal) {
-              iosModal.hidden = false;
+          copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText('pat-apat@pat-apat.org');
             }
-          });
-        }
-        if (iosClose && iosModal) {
-          iosClose.addEventListener('click', () => iosModal.hidden = true);
-        }
-
-        // Copiar correo
-        const copyBtn = document.getElementById('copy-email-btn');
-        const copyLabel = document.getElementById('copy-email-label');
-        if (copyBtn && copyLabel) {
-          copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText('pat-apat@pat-apat.org');
             copyLabel.textContent = '¡Correo copiado!';
-            setTimeout(() => copyLabel.textContent = 'Copiar correo electrónico', 2500);
+            setTimeout(function () {
+              copyLabel.textContent = 'Copiar correo electrónico';
+            }, 2500);
           });
         }
 
-        // Cargar Noticias desde pat-apat.org
-        const newsList = document.getElementById('news-list');
-        const newsStatus = document.getElementById('news-status');
-        const refreshBtn = document.getElementById('refresh-news-btn');
-        const RSS_URL = 'https://pat-apat.org';
-        const PROXY = 'https://rss2json.com' + encodeURIComponent(RSS_URL);
+        var newsList = document.getElementById('news-list');
+        var newsStatus = document.getElementById('news-status');
+        var refreshBtn = document.getElementById('refresh-news-btn');
+        var feedUrl = 'https://rss2json.com' + encodeURIComponent('https://pat-apat.org');
 
-        const FALLBACK_NEWS = [
+        var fallbackNews = [
+          {
+            title: 'Esta Navidad, honrar a quienes faltan significa proteger a quienes siguen aquí',
+            date: 'Actualidad P(A)T',
+            summary: 'La seguridad vial también empieza en la sobremesa: normalizar el «hoy no conduces tú» y desmontar la prisa salva vidas.',
+            link: 'https://www.pat-apat.org'
+          },
           {
             title: '«¿Y si hubiéramos podido evitarlo?»: las víctimas de tráfico reclaman decisiones que salven vidas',
-            date: 'Actualidad P(A)T',
-            summary: 'La Asociación P(A)T conmemora el Día Mundial en Memoria de las Víctimas de Siniestros de Tráfico reclamando infraestructuras seguras y compromiso político.',
-            link: 'https://pat-apat.org'
+            date: 'Día Mundial Víctimas de Tráfico',
+            summary: 'P(A)T recuerda que los siniestros de tráfico son evitables mediante infraestructuras seguras, legislación y atención integral.',
+            link: 'https://www.pat-apat.org'
           },
           {
             title: 'Vías Restaurativas: diálogo y reparación tras un siniestro vial',
             date: 'Justicia Restaurativa',
             summary: 'Encuentros voluntarios y acompañados entre personas afectadas por siniestros de tráfico y causantes para reparar y prevenir.',
-            link: 'https://pat-apat.org'
-          },
-          {
-            title: 'No estás solo: grupo de apoyo al duelo para víctimas de siniestros viales',
-            date: 'Atención a Víctimas',
-            summary: 'Espacio de acompañamiento psicológico online para familiares de personas fallecidas en siniestros de tráfico.',
-            link: 'https://pat-apat.org'
+            link: 'https://www.pat-apat.org'
           }
         ];
 
@@ -475,45 +419,50 @@
           if (!newsList) return;
           newsList.innerHTML = '';
           if (newsStatus) newsStatus.textContent = statusText;
-          items.forEach(item => {
-            const card = document.createElement('article');
+          for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var card = document.createElement('article');
             card.className = 'card';
-            card.innerHTML = `
-              <p class="card-kicker">${item.date}</p>
-              <h2 style="margin-top:0; font-size:1.15rem;">${item.title}</h2>
-              <p class="card-desc">${item.summary}</p>
-              <a class="btn btn-accent" href="${item.link}" target="_blank" rel="noopener noreferrer">Leer noticia completa</a>
-            `;
+            card.innerHTML =
+              '<p class="card-kicker">' + item.date + '</p>' +
+              '<h2 style="margin-top:0; font-size:1.15rem;">' + item.title + '</h2>' +
+              '<p class="card-desc">' + item.summary + '</p>' +
+              '<a class="btn btn-accent" href="' + item.link + '" target="_blank" rel="noopener noreferrer">Leer noticia completa</a>';
             newsList.appendChild(card);
-          });
+          }
         }
 
-        async function loadNews() {
+        function loadNews() {
           if (newsStatus) newsStatus.textContent = 'Cargando noticias de pat-apat.org...';
-          try {
-            const res = await fetch(PROXY);
-            const data = await res.json();
-            if (!data.items || !data.items.length) throw new Error();
-            const items = data.items.slice(0, 6).map(i => ({
-              title: i.title,
-              date: new Date(i.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
-              summary: (i.description || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 175) + '...',
-              link: i.link
-            }));
-            renderNews(items, 'Noticias actualizadas en directo desde pat-apat.org.');
-          } catch {
-            renderNews(FALLBACK_NEWS, 'Noticias destacadas de la Asociación P(A)T.');
-          }
+          fetch(feedUrl)
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+              if (!data || !data.items || !data.items.length) throw new Error();
+              var items = [];
+              for (var i = 0; i < Math.min(data.items.length, 6); i++) {
+                var entry = data.items[i];
+                var cleanText = (entry.description || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+                items.push({
+                  title: entry.title,
+                  date: new Date(entry.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
+                  summary: cleanText.slice(0, 175) + '...',
+                  link: entry.link
+                });
+              }
+              renderNews(items, 'Noticias actualizadas en directo desde pat-apat.org.');
+            })
+            .catch(function () {
+              renderNews(fallbackNews, 'Noticias destacadas de la Asociación P(A)T.');
+            });
         }
 
         if (refreshBtn) refreshBtn.addEventListener('click', loadNews);
         loadNews();
-      });
 
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./service-worker.js');
-      }
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./service-worker.js');
+        }
+      })();
     </script>
   </body>
 </html>
-
