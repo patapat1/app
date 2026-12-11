@@ -392,26 +392,22 @@
         var newsList = document.getElementById('news-list');
         var newsStatus = document.getElementById('news-status');
         var refreshBtn = document.getElementById('refresh-news-btn');
-        var feedUrl = 'https://rss2json.com' + encodeURIComponent('https://pat-apat.org');
+                var feedUrl = 'https://allorigins.win' + encodeURIComponent('https://pat-apat.org');
 
         var fallbackNews = [
           {
             title: 'Esta Navidad, honrar a quienes faltan significa proteger a quienes siguen aquí',
             date: 'Actualidad P(A)T',
             summary: 'La seguridad vial también empieza en la sobremesa: normalizar el «hoy no conduces tú» y desmontar la prisa salva vidas.',
-            link: 'https://www.pat-apat.org'
+            link: 'https://pat-apat.org',
+            image: './logopat.png'
           },
           {
             title: '«¿Y si hubiéramos podido evitarlo?»: las víctimas de tráfico reclaman decisiones que salven vidas',
             date: 'Día Mundial Víctimas de Tráfico',
             summary: 'P(A)T recuerda que los siniestros de tráfico son evitables mediante infraestructuras seguras, legislación y atención integral.',
-            link: 'https://www.pat-apat.org'
-          },
-          {
-            title: 'Vías Restaurativas: diálogo y reparación tras un siniestro vial',
-            date: 'Justicia Restaurativa',
-            summary: 'Encuentros voluntarios y acompañados entre personas afectadas por siniestros de tráfico y causantes para reparar y prevenir.',
-            link: 'https://www.pat-apat.org'
+            link: 'https://pat-apat.org',
+            image: './logopat.png'
           }
         ];
 
@@ -424,7 +420,7 @@
             var card = document.createElement('article');
             card.className = 'card';
             var imgHtml = item.image
-              ? '<img src="' + item.image + '" alt="" loading="lazy" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:0.9rem; display:block;" />'
+              ? '<img src="' + item.image + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\'none\'" style="width:100%; height:190px; object-fit:cover; border-radius:12px; margin-bottom:0.9rem; display:block;" />'
               : '';
             card.innerHTML =
               imgHtml +
@@ -436,24 +432,38 @@
           }
         }
 
-                function loadNews() {
+        function loadNews() {
           if (newsStatus) newsStatus.textContent = 'Cargando noticias de pat-apat.org...';
           fetch(feedUrl)
             .then(function (res) { return res.json(); })
-            .then(function (data) {
-              if (!data || !data.items || !data.items.length) throw new Error();
+            .then(function (wrapper) {
+              if (!wrapper || !wrapper.contents) throw new Error();
+              var parser = new DOMParser();
+              var xml = parser.parseFromString(wrapper.contents, 'text/xml');
+              var nodes = xml.querySelectorAll('item');
+              if (!nodes.length) throw new Error();
+
               var items = [];
-              for (var i = 0; i < Math.min(data.items.length, 6); i++) {
-                var entry = data.items[i];
-                var rawHtml = entry.content || entry.description || '';
-                var imgMatch = rawHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
-                var imageUrl = entry.thumbnail || (entry.enclosure && entry.enclosure.link) || (imgMatch ? imgMatch[1] : '');
-                var cleanText = (entry.description || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+              for (var i = 0; i < Math.min(nodes.length, 6); i++) {
+                var node = nodes[i];
+                var titleEl = node.querySelector('title');
+                var linkEl = node.querySelector('link');
+                var dateEl = node.querySelector('pubDate');
+                var descEl = node.querySelector('description');
+                var contentEl = node.getElementsByTagName('content:encoded')[0];
+
+                var fullHtml = (contentEl ? contentEl.textContent : '') + (descEl ? descEl.textContent : '');
+                var imgMatch = fullHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+                var imageUrl = imgMatch ? imgMatch[1] : '';
+
+                var rawDesc = descEl ? descEl.textContent : '';
+                var cleanText = rawDesc.replace(/<[^>]*>/g, '').replace(/\[&#8230;\]/g, '...').replace(/\s+/g, ' ').trim();
+
                 items.push({
-                  title: entry.title,
-                  date: new Date(entry.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
+                  title: titleEl ? titleEl.textContent.trim() : 'Noticia P(A)T',
+                  date: dateEl ? new Date(dateEl.textContent).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
                   summary: cleanText.slice(0, 175) + '...',
-                  link: entry.link,
+                  link: linkEl ? linkEl.textContent.trim() : 'https://pat-apat.org',
                   image: imageUrl
                 });
               }
