@@ -1,0 +1,25 @@
+{
+  "name": "P(A)T — Ayuda y Prevención de Accidentes de Tráfico",
+  "short_name": "P(A)T",
+  "description": "Atención urgente, acompañamiento a víctimas, noticias y prevención vial de P(A)T.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f2942",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./logopat.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logopat.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
