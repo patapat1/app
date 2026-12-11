@@ -458,11 +458,11 @@
         }
         if (refreshBtn) refreshBtn.addEventListener('click', loadNews);
         loadNews();
-        var slides = [
-          { img: 'https://www.' + 'pat-apat.org/wp-content/uploads/2018/04/01_slider_PAT.jpg', text: 'Acompañamos en los caminos difíciles' },
-          { img: 'https://www.' + 'pat-apat.org/wp-content/uploads/2018/04/02_slider_PAT.jpg', text: 'Únete al #movimientoP(A)T' },
-          { img: 'https://www.' + 'pat-apat.org/wp-content/uploads/2017/04/04_slider_PAT.jpg', text: 'Hacia la Visión Cero en movilidad' }
-        ];
+       var slides = [
+       { img: './slide1.jpg', text: 'Te acompañamos a transitar los caminos difíciles' },
+       { img: './slide2.jpg', text: 'Entre todos podemos salvar vidas. Únete al #movimientoP(A)T' },
+       { img: './slide3.jpg', text: 'Caminemos juntos hacia la Visión Cero' }
+     ];
         var idx = 0, sImg = document.getElementById('slider-img'), sCap = document.getElementById('slider-caption');
         function showSlide(n) {
           idx = (n + slides.length) % slides.length;
