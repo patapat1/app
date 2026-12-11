@@ -174,3 +174,135 @@
           </p>
         </aside>
       </section>
+
+            <!-- ==================== PESTAÑA 2: NOTICIAS ==================== -->
+      <section
+        id="panel-noticias"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-noticias"
+        hidden
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Actualidad P(A)T</p>
+            <h1>Noticias y comunicados</h1>
+            <p class="section-subtitle">
+              Novedades sobre seguridad vial, derechos de las víctimas y justicia restaurativa.
+            </p>
+          </div>
+          <button id="refresh-news-btn" type="button" class="btn btn-outline-sm">
+            Actualizar feed
+          </button>
+        </div>
+
+        <p id="news-status" class="news-status" role="status" aria-live="polite">
+          Cargando noticias...
+        </p>
+
+        <div id="news-list" class="news-grid"></div>
+      </section>
+
+      <!-- ==================== PESTAÑA 3: PREVENCIÓN ==================== -->
+      <section id="panel-prevencion" class="tab-panel" role="tabpanel" aria-labelledby="tab-prevencion" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Educación y sensibilización</p>
+            <h1>Prevención y cambio cultural</h1>
+            <p class="section-subtitle">Trabajamos para evitar pérdidas en la vía pública.</p>
+          </div>
+        </div>
+        <div class="prevention-stack">
+          <article class="card">
+            <p class="card-kicker">Documental y Justicia Restaurativa</p>
+            <h2>«Vías Restaurativas»</h2>
+            <p class="card-desc">Diálogo voluntario y acompañado entre víctimas y causantes para reparar y prevenir.</p>
+            <div class="card-actions"><a class="btn btn-secondary" href="https://pat-apat.org" target="_blank" rel="noopener noreferrer">Ver en pat-apat.org</a></div>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Compromiso internacional</p>
+            <h2>Visión Cero</h2>
+            <p class="card-desc">Ninguna muerte en el tráfico es aceptable: calles y velocidades deben proteger la vida.</p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Movilidad segura</p>
+            <h2>30 km/h por calles habitables</h2>
+            <p class="card-desc">Limitar la velocidad urbana a <strong>30 km/h</strong> salva vidas y pacifica las ciudades.</p>
+          </article>
+          <article class="card card-highlight">
+            <h2>Recursos educativos</h2>
+            <p class="card-desc">Talleres en institutos, charlas y materiales para docentes o municipios.</p>
+            <a class="btn btn-primary" href="mailto:pat-apat@pat-apat.org?subject=Solicitud%20charla%20educativa">Solicitar charla</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 4: COLABORA ==================== -->
+      <section id="panel-colabora" class="tab-panel" role="tabpanel" aria-labelledby="tab-colabora" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Participa y contacta</p>
+            <h1>Colabora con P(A)T</h1>
+            <p class="section-subtitle">Asociación declarada de Utilidad Pública.</p>
+          </div>
+        </div>
+        <div class="collab-stack">
+          <article class="card card-highlight">
+            <h2>Hazte socio/a</h2>
+            <p class="card-desc">Con tu cuota sostienes la atención gratuita y las campañas de prevención.</p>
+            <a class="btn btn-primary" href="https://pat-apat.org" target="_blank" rel="noopener noreferrer">Hacerme socio/a</a>
+          </article>
+          <article class="card">
+            <h2>Voluntariado</h2>
+            <p class="card-desc">Súmate en actividades de educación vial, sensibilización o acompañamiento.</p>
+            <a class="btn btn-secondary" href="mailto:pat-apat@pat-apat.org?subject=Voluntariado%20P(A)T">Quiero ser voluntario/a</a>
+          </article>
+          <article class="card">
+            <h2>Empresas y entidades</h2>
+            <p class="card-desc">Formación vial laboral, jornadas y proyectos de RSC con entidad de Utilidad Pública.</p>
+            <a class="btn btn-secondary" href="mailto:pat-apat@pat-apat.org?subject=Colaboracion%20empresa">Proponer colaboración</a>
+          </article>
+          <article class="card">
+            <h2>Sede social y contacto</h2>
+            <dl class="contact-details">
+              <div><dt>Dirección</dt><dd>Calle Diputació, 211 ent., 08011 Barcelona</dd></div>
+              <div><dt>Teléfonos</dt><dd><a href="tel:+34934527483">93 452 74 83</a> · <a href="tel:+34933013778">93 301 37 78</a></dd></div>
+              <div><dt>Correo</dt><dd><a href="mailto:pat-apat@pat-apat.org">pat-apat@pat-apat.org</a></dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navegación inferior fija -->
+    <nav class="bottom-nav" role="tablist" aria-label="Secciones principales">
+      <button id="tab-ayuda" type="button" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="panel-ayuda" data-target="panel-ayuda">
+        <span>Ayuda</span>
+      </button>
+      <button id="tab-noticias" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-noticias" data-target="panel-noticias">
+        <span>Noticias</span>
+      </button>
+      <button id="tab-prevencion" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-prevencion" data-target="panel-prevencion">
+        <span>Prevención</span>
+      </button>
+      <button id="tab-colabora" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-colabora" data-target="panel-colabora">
+        <span>Colabora</span>
+      </button>
+    </nav>
+
+    <!-- Modal iOS -->
+    <div id="ios-modal" class="modal-backdrop" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <h2>Instalar en iPhone o iPad</h2>
+        <ol class="ios-steps">
+          <li>Pulsa <strong>Compartir</strong> en Safari.</li>
+          <li>Selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
+          <li>Pulsa <strong>Añadir</strong>.</li>
+        </ol>
+        <button id="ios-modal-close" type="button" class="btn btn-primary">Entendido</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
