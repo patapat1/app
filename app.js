@@ -84,7 +84,7 @@
     });
   }
 
-  // --- 4. Instalación PWA (Android/Chrome + guía iOS Safari) ---
+    // --- 4. Instalación PWA (Android/Chrome + guía iOS Safari) ---
   const installBtn = document.getElementById('install-btn');
   const iosModal = document.getElementById('ios-modal');
   const iosModalClose = document.getElementById('ios-modal-close');
@@ -94,15 +94,41 @@
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
 
-  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-
   if (!isStandalone && installBtn) {
-    if (isIOS) {
-      installBtn.hidden = false;
-      installBtn.addEventListener('click', () => {
-        if (iosModal) iosModal.hidden = false;
-      });
-    }
+    installBtn.hidden = false;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBtn.hidden = true;
+        }
+        deferredInstallPrompt = null;
+      } else if (iosModal) {
+        iosModal.hidden = false;
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.hidden = true;
+      deferredInstallPrompt = null;
+    });
+  }
+
+  if (iosModal && iosModalClose) {
+    iosModalClose.addEventListener('click', () => {
+      iosModal.hidden = true;
+    });
+    iosModal.addEventListener('click', (e) => {
+      if (e.target === iosModal) iosModal.hidden = true;
+    });
+  }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
