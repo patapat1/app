@@ -78,6 +78,17 @@
         role="tabpanel"
         aria-labelledby="tab-ayuda"
       >
+                <!-- Slider / Carrusel de P(A)T -->
+        <div id="pat-slider" style="position:relative; border-radius:16px; overflow:hidden; margin-bottom:1.25rem; background:#1b65a6;">
+          <img id="slider-img" src="" alt="Campañas P(A)T" referrerpolicy="no-referrer" style="width:100%; height:190px; object-fit:cover; display:block;" />
+          <div style="background:rgba(15,41,66,0.88); color:#fff; padding:0.75rem 1rem; font-size:0.95rem; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span id="slider-caption">Te acompañamos a transitar los caminos difíciles</span>
+            <div style="display:flex; gap:0.4rem; flex-shrink:0;">
+              <button type="button" id="slider-prev" aria-label="Anterior" style="background:rgba(255,255,255,0.2); border:0; color:#fff; border-radius:8px; width:32px; height:32px; cursor:pointer; font-weight:700;">‹</button>
+              <button type="button" id="slider-next" aria-label="Siguiente" style="background:rgba(255,255,255,0.2); border:0; color:#fff; border-radius:8px; width:32px; height:32px; cursor:pointer; font-weight:700;">›</button>
+            </div>
+          </div>
+        </div>
         <div class="hero-card">
           <p class="eyebrow">Atención urgente y acompañamiento</p>
           <h1>No estás solo/a. Estamos aquí para escucharte y orientarte.</h1>
