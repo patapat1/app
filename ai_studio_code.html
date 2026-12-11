@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>P(A)T — Ayuda y Prevención de Accidentes de Tráfico</title>
+    <meta
+      name="description"
+      content="Asociación Española de Prevención de Accidentes de Tráfico (P(A)T). Atención urgente a afectados, grupos de apoyo, noticias y prevención vial."
+    />
+
+    <!-- PWA & Android / Chrome -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0F2942" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- PWA & iOS Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="P(A)T Ayuda" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+    <!-- Tipografía institucional legible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+    <!-- Cabecera superior compacta -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">P(A)T</span>
+          <div class="brand-text">
+            <span class="brand-title">Asociación P(A)T</span>
+            <span class="brand-subtitle">Prevención y Apoyo en Accidentes de Tráfico</span>
+          </div>
+        </div>
+
+        <button
+          id="install-btn"
+          type="button"
+          class="btn-install"
+          hidden
+          aria-label="Instalar aplicación en el dispositivo"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Instalar app</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Aviso de modo sin conexión -->
+    <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
+      Sin conexión a internet. Estás consultando la versión guardada en tu dispositivo.
+    </div>
+
+    <!-- Contenido principal con pestañas accesibles -->
+    <main id="main-content" class="app-main" tabindex="-1">
+      <!-- ==================== PESTAÑA 1: AYUDA ==================== -->
+      <section
+        id="panel-ayuda"
+        class="tab-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-ayuda"
+      >
+        <div class="hero-card">
+          <p class="eyebrow">Atención urgente y acompañamiento</p>
+          <h1>No estás solo/a. Estamos aquí para escucharte y orientarte.</h1>
+          <p class="lead">
+            Si tú o un familiar habéis sufrido un siniestro vial, te ofrecemos apoyo humano,
+            orientación gratuita y un espacio seguro de absoluta confidencialidad.
+          </p>
+
+          <div class="cta-stack">
+            <a
+              class="btn btn-primary btn-lg"
+              href="mailto:pat-apat@pat-apat.org?subject=Solicitud%20de%20ayuda%20y%20apoyo"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <span>Escribir ahora a pat-apat@pat-apat.org</span>
+            </a>
+
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="btn btn-secondary"
+              data-email="pat-apat@pat-apat.org"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span id="copy-email-label">Copiar correo electrónico</span>
+            </button>
+            <p id="copy-feedback" class="sr-only" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <!-- Teléfonos de atención -->
+          <article class="card">
+            <h2>Teléfonos de atención directa</h2>
+            <p class="card-desc">
+              Llámanos para hablar directamente con nuestro equipo de atención a personas afectadas.
+            </p>
+            <div class="phone-list">
+              <a class="btn btn-phone" href="tel:+34934527483" aria-label="Llamar al 93 452 74 83">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span class="tabular-nums">93 452 74 83</span>
+              </a>
+
+              <a class="btn btn-phone" href="tel:+34933013778" aria-label="Llamar al 93 301 37 78">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span class="tabular-nums">93 301 37 78</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Grupo de apoyo Punto de encuentro -->
+          <article class="card card-warm">
+            <p class="card-kicker">Grupo de ayuda mutua online</p>
+            <h2>«Punto de encuentro»</h2>
+            <p class="card-desc">
+              Un espacio compartido con personas que han pasado por situaciones similares, acompañado
+              por profesionales y voluntarios.
+            </p>
+            <dl class="schedule-meta">
+              <div>
+                <dt>Horario</dt>
+                <dd class="tabular-nums">Todos los jueves, de 18:30h a 20:30h</dd>
+              </div>
+              <div>
+                <dt>Modalidad</dt>
+                <dd>Videoconferencia por Zoom (acceso privado)</dd>
+              </div>
+            </dl>
+            <a
+              class="btn btn-accent"
+              href="mailto:pat-apat@pat-apat.org?subject=Solicitud%20de%20claves%20-%20Grupo%20Punto%20de%20encuentro"
+            >
+              Solicitar claves de acceso por correo
+            </a>
+          </article>
+        </div>
+
+        <aside class="trust-note" aria-label="Compromiso de confidencialidad">
+          <h2>Acompañamiento cercano y confidencial</h2>
+          <p>
+            En P(A)T tratamos cada consulta con respeto, empatía y estricta confidencialidad. No
+            importa cuánto tiempo haya pasado desde el siniestro ni en qué punto te encuentres:
+            estamos a tu lado.
+          </p>
+        </aside>
+      </section>
+
+      <!-- ==================== PESTAÑA 2: NOTICIAS ==================== -->
+      <section
+        id="panel-noticias"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-noticias"
+        hidden
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Actualidad P(A)T</p>
+            <h1>Noticias y comunicados</h1>
+            <p class="section-subtitle">
+              Novedades sobre seguridad vial, derechos de las víctimas y justicia restaurativa.
+            </p>
+          </div>
+          <button id="refresh-news-btn" type="button" class="btn btn-outline-sm">
+            Actualizar feed
+          </button>
+        </div>
+
+        <p id="news-status" class="news-status" aria-live="polite"></p>
+        <div id="news-list" class="news-grid"></div>
+      </section>
+
+      <!-- ==================== PESTAÑA 3: PREVENCIÓN ==================== -->
+      <section
+        id="panel-prevencion"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-prevencion"
+        hidden
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Educación y sensibilización</p>
+            <h1>Prevención y cambio cultural</h1>
+            <p class="section-subtitle">
+              Trabajamos cada día para que nadie más tenga que sufrir una pérdida evitable en la vía
+              pública.
+            </p>
+          </div>
+        </div>
+
+        <div class="prevention-stack">
+          <article class="card">
+            <p class="card-kicker">Documental y Justicia Restaurativa</p>
+            <h2>«Vías Restaurativas»</h2>
+            <p class="card-desc">
+              El proyecto documental <strong>Vías Restaurativas</strong> visibiliza el diálogo
+              voluntario, seguro y acompañado entre víctimas de siniestros viales y personas
+              causantes, abriendo caminos hacia la reparación emocional, la asunción de
+              responsabilidad y la prevención real.
+            </p>
+            <div class="card-actions">
+              <a
+                class="btn btn-secondary"
+                href="https://pat-apat.org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Conocer más en pat-apat.org
+              </a>
+            </div>
+          </article>
+
+          <div class="grid-two">
+            <article class="card">
+              <p class="card-kicker">Compromiso internacional</p>
+              <h2>Visión Cero</h2>
+              <p class="card-desc">
+                Ninguna muerte ni lesión grave en el tráfico es aceptable. El enfoque
+                <strong>Sistema Seguro / Visión Cero</strong> asume que las personas podemos cometer
+                errores, por lo que las calles, los vehículos y las velocidades deben diseñarse para
+                proteger la vida por encima de todo.
+              </p>
+            </article>
+
+            <article class="card">
+              <p class="card-kicker">Movilidad segura y humana</p>
+              <h2>30 km/h por unas calles habitables</h2>
+              <p class="card-desc">
+                Reducir la velocidad urbana a <strong class="tabular-nums">30 km/h</strong>
+                multiplica drásticamente la supervivencia en caso de atropello, reduce el ruido y
+                devuelve el espacio público a peatones, infancia, mayores y ciclistas.
+              </p>
+            </article>
+          </div>
+
+          <article class="card">
+            <h2>Recursos educativos para centros y familias</h2>
+            <p class="card-desc">
+              Ofrecemos talleres de concienciación en institutos, charlas testimoniales, materiales
+              didácticos para docentes y programas de reeducación vial. Si deseas solicitar una
+              sesión en tu centro educativo o municipio, escríbenos.
+            </p>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:pat-apat@pat-apat.org?subject=Solicitud%20de%20recursos%20educativos%20P(A)T"
+              >
+                Solicitar charla o material educativo
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 4: COLABORA ==================== -->
+      <section
+        id="panel-colabora"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-colabora"
+        hidden
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Participa y contacta</p>
+            <h1>Colabora con P(A)T</h1>
+            <p class="section-subtitle">
+              Asociación declarada de Utilidad Pública. Tu apoyo hace posible la atención gratuita a
+              las familias y la prevención en todo el país.
+            </p>
+          </div>
+        </div>
+
+        <div class="collab-stack">
+          <article class="card card-highlight">
+            <p class="card-kicker">Apoyo directo</p>
+            <h2>Hazte socio/a</h2>
+            <p class="card-desc">
+              Con tu cuota periódica sostienes los grupos de apoyo, el servicio de atención gratuita
+              y las campañas educativas de prevención vial.
+            </p>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://pat-apat.org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Hacerme socio/a en pat-apat.org
+              </a>
+            </div>
+          </article>
+
+          <div class="grid-two">
+            <article class="card">
+              <p class="card-kicker">Acción social</p>
+              <h2>Voluntariado</h2>
+              <p class="card-desc">
+                Súmate como persona voluntaria en actividades de prevención, educación vial en
+                centros escolares, sensibilización o acompañamiento a personas afectadas.
+              </p>
+              <div class="card-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="mailto:pat-apat@pat-apat.org?subject=Quiero%20ser%20voluntario/a%20en%20P(A)T"
+                >
+                  Quiero ser voluntario/a
+                </a>
+              </div>
+            </article>
+
+            <article class="card">
+              <p class="card-kicker">Empresas, ayuntamientos y organizaciones</p>
+              <h2>Colaboraciones y RSC</h2>
+              <p class="card-desc">
+                Impulsamos formación en seguridad vial laboral, jornadas técnicas, patrocinios y
+                proyectos de Responsabilidad Social Corporativa con una Asociación declarada de
+                Utilidad Pública.
+              </p>
+              <div class="card-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="mailto:pat-apat@pat-apat.org?subject=Colaboraci%C3%B3n%20empresa%20o%20entidad"
+                >
+                  Proponer colaboración
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Datos de sede -->
+          <article class="card">
+            <h2>Sede social y contacto</h2>
+            <dl class="contact-details">
+              <div>
+                <dt>Dirección</dt>
+                <dd>Calle Diputació, 211 ent., 08011 Barcelona</dd>
+              </div>
+              <div>
+                <dt>Teléfonos</dt>
+                <dd class="tabular-nums">
+                  <a href="tel:+34934527483">93 452 74 83</a> ·
+                  <a href="tel:+34933013778">93 301 37 78</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Correo electrónico</dt>
+                <dd>
+                  <a href="mailto:pat-apat@pat-apat.org">pat-apat@pat-apat.org</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Sitio web oficial</dt>
+                <dd>
+                  <a href="https://pat-apat.org" target="_blank" rel="noopener noreferrer">
+                    www.pat-apat.org
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navegación inferior fija de 4 pestañas -->
+    <nav class="bottom-nav" role="tablist" aria-label="Secciones principales">
+      <button
+        id="tab-ayuda"
+        type="button"
+        class="nav-tab is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-ayuda"
+        data-target="panel-ayuda"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </svg>
+        <span>Ayuda</span>
+      </button>
+
+      <button
+        id="tab-noticias"
+        type="button"
+        class="nav-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-noticias"
+        data-target="panel-noticias"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2" />
+          <path d="M18 14h-8M15 18h-5M10 6h8v4h-8z" />
+        </svg>
+        <span>Noticias</span>
+      </button>
+
+      <button
+        id="tab-prevencion"
+        type="button"
+        class="nav-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-prevencion"
+        data-target="panel-prevencion"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>Prevención</span>
+      </button>
+
+      <button
+        id="tab-colabora"
+        type="button"
+        class="nav-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-colabora"
+        data-target="panel-colabora"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        <span>Colabora</span>
+      </button>
+    </nav>
+
+    <!-- Diálogo de instrucciones de instalación para iOS Safari -->
+    <div id="ios-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title" hidden>
+      <div class="modal-box">
+        <h2 id="ios-modal-title">Instalar P(A)T en iPhone o iPad</h2>
+        <ol class="ios-steps">
+          <li>Pulsa el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) en la barra de Safari.</li>
+          <li>Desliza hacia abajo y selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
+          <li>Pulsa <strong>Añadir</strong> arriba a la derecha para tener acceso directo inmediato.</li>
+        </ol>
+        <button id="ios-modal-close" type="button" class="btn btn-primary">Entendido</button>
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

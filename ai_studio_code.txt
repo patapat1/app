@@ -1,0 +1,12 @@
+pat-pwa/
+├── index.html
+├── styles.css
+├── app.js
+├── manifest.json
+├── service-worker.js
+└── icons/
+    ├── icon.svg
+    ├── icon-192.png          (ver nota al final para generar los PNG)
+    ├── icon-512.png
+    ├── icon-maskable-512.png
+    └── apple-touch-icon.png  (180x180 px obligatorio para iOS)
