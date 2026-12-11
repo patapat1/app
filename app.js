@@ -35,7 +35,6 @@
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => activateTab(tab));
 
-    // Soporte de teclado con flechas izquierda/derecha
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         const next = tabs[(index + 1) % tabs.length];
@@ -84,7 +83,7 @@
     });
   }
 
-    // --- 4. Instalación PWA (Android/Chrome + guía iOS Safari) ---
+  // --- 4. Instalación PWA (Android/Chrome + guía iOS Safari) ---
   const installBtn = document.getElementById('install-btn');
   const iosModal = document.getElementById('ios-modal');
   const iosModalClose = document.getElementById('ios-modal-close');
@@ -130,37 +129,6 @@
     });
   }
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      installBtn.hidden = false;
-    });
-
-    installBtn.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        installBtn.hidden = true;
-      }
-      deferredInstallPrompt = null;
-    });
-
-    window.addEventListener('appinstalled', () => {
-      installBtn.hidden = true;
-      deferredInstallPrompt = null;
-    });
-  }
-
-  if (iosModal && iosModalClose) {
-    iosModalClose.addEventListener('click', () => {
-      iosModal.hidden = true;
-    });
-    iosModal.addEventListener('click', (e) => {
-      if (e.target === iosModal) iosModal.hidden = true;
-    });
-  }
-
   // --- 5. Indicador de conexión / modo offline ---
   const offlineBanner = document.getElementById('offline-banner');
   function syncOnlineStatus() {
@@ -173,8 +141,7 @@
   syncOnlineStatus();
 
   // --- 6. Noticias: lector RSS de WordPress (pat-apat.org) con respaldo ---
-  const RSS_URL = 'https://pat-apat.org/feed/';
-  // Si el servidor WordPress bloquea CORS desde otro dominio, puedes usar un proxy CORS propio o rss2json:
+  const RSS_URL = 'https://www.pat-apat.org/feed/';
   const RSS_FALLBACK_PROXY =
     'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_URL);
 
@@ -189,28 +156,28 @@
       date: 'Actualidad P(A)T',
       summary:
         'Un acercamiento humano a los encuentros restaurativos entre personas afectadas por siniestros de tráfico y causantes, poniendo el foco en la escucha, la verdad y la prevención.',
-      link: 'https://pat-apat.org',
+      link: 'https://www.pat-apat.org',
     },
     {
       title: 'Por unas ciudades a 30 km/h más seguras, amables y habitables',
       date: 'Seguridad Vial Urbana',
       summary:
         'La evidencia demuestra que limitar la velocidad a 30 km/h en vías urbanas reduce de manera decisiva la gravedad de los atropellos y protege a peatones, escolares y mayores.',
-      link: 'https://pat-apat.org',
+      link: 'https://www.pat-apat.org',
     },
     {
       title: 'Derechos de las víctimas y acompañamiento desde el primer momento',
       date: 'Atención a Afectados',
       summary:
         'Recordamos la importancia de contar con orientación psicológica, social y jurídica independiente tras un siniestro de tráfico. Nuestro servicio atiende de forma gratuita.',
-      link: 'https://pat-apat.org',
+      link: 'https://www.pat-apat.org',
     },
     {
       title: 'Compromiso Visión Cero: ninguna muerte en carretera es asumible',
       date: 'Prevención',
       summary:
         'Reivindicamos infraestructuras que perdonen el error humano, educación vial continua y políticas públicas centradas en la protección integral de la vida.',
-      link: 'https://pat-apat.org',
+      link: 'https://www.pat-apat.org',
     },
   ];
 
@@ -255,7 +222,7 @@
 
       const link = document.createElement('a');
       link.className = 'news-link';
-      link.href = item.link || 'https://pat-apat.org';
+      link.href = item.link || 'https://www.pat-apat.org';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Leer en pat-apat.org';
@@ -277,7 +244,7 @@
       title: node.querySelector('title')?.textContent?.trim() || 'Noticia P(A)T',
       date: node.querySelector('pubDate')?.textContent?.trim() || '',
       summary: stripHtml(node.querySelector('description')?.textContent || ''),
-      link: node.querySelector('link')?.textContent?.trim() || 'https://pat-apat.org',
+      link: node.querySelector('link')?.textContent?.trim() || 'https://www.pat-apat.org',
     }));
   }
 
@@ -319,15 +286,3 @@
       } else {
         renderNews(
           SAMPLE_NEWS,
-          'Mostrando artículos informativos de referencia sobre seguridad vial y justicia restaurativa.'
-        );
-      }
-    }
-  }
-
-  if (refreshNewsBtn) {
-    refreshNewsBtn.addEventListener('click', loadNews);
-  }
-
-  loadNews();
-})();
