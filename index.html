@@ -436,7 +436,7 @@
           }
         }
 
-        function loadNews() {
+                function loadNews() {
           if (newsStatus) newsStatus.textContent = 'Cargando noticias de pat-apat.org...';
           fetch(feedUrl)
             .then(function (res) { return res.json(); })
@@ -445,12 +445,16 @@
               var items = [];
               for (var i = 0; i < Math.min(data.items.length, 6); i++) {
                 var entry = data.items[i];
+                var rawHtml = entry.content || entry.description || '';
+                var imgMatch = rawHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+                var imageUrl = entry.thumbnail || (entry.enclosure && entry.enclosure.link) || (imgMatch ? imgMatch[1] : '');
                 var cleanText = (entry.description || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
                 items.push({
                   title: entry.title,
                   date: new Date(entry.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
                   summary: cleanText.slice(0, 175) + '...',
-                  link: entry.link
+                  link: entry.link,
+                  image: imageUrl
                 });
               }
               renderNews(items, 'Noticias actualizadas en directo desde pat-apat.org.');
