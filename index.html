@@ -456,10 +456,25 @@
               if (newsStatus) newsStatus.textContent = 'No se pudieron cargar las noticias ahora mismo.';
             });
         }
-
         if (refreshBtn) refreshBtn.addEventListener('click', loadNews);
         loadNews();
-
+        var slides = [
+          { img: 'https://pat-apat.org' + '/wp-content/uploads/2018/04/01_slider_PAT.jpg', text: 'Acompañamos en los caminos difíciles' },
+          { img: 'https://pat-apat.org' + '/wp-content/uploads/2018/04/02_slider_PAT.jpg', text: 'Únete al #movimientoP(A)T' },
+          { img: 'https://pat-apat.org' + '/wp-content/uploads/2017/04/04_slider_PAT.jpg', text: 'Hacia la Visión Cero en movilidad' }
+        ];
+        var idx = 0, sImg = document.getElementById('slider-img'), sCap = document.getElementById('slider-caption');
+        function showSlide(n) {
+          idx = (n + slides.length) % slides.length;
+          if (sImg) sImg.src = slides[idx].img;
+          if (sCap) sCap.textContent = slides[idx].text;
+        }
+        if (sImg) {
+          showSlide(0);
+          setInterval(function () { showSlide(idx + 1); }, 4500);
+          document.getElementById('slider-prev').onclick = function () { showSlide(idx - 1); };
+          document.getElementById('slider-next').onclick = function () { showSlide(idx + 1); };
+        }
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('./service-worker.js');
         }
