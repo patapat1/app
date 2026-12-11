@@ -303,6 +303,80 @@
       </div>
     </div>
 
+        <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.nav-tab');
+        const panels = document.querySelectorAll('.tab-panel');
+
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-target');
+
+            tabs.forEach(t => {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+
+            panels.forEach(p => {
+              if (p.id === target) {
+                p.classList.add('is-active');
+                p.removeAttribute('hidden');
+                p.style.display = 'block';
+              } else {
+                p.classList.remove('is-active');
+                p.setAttribute('hidden', '');
+                p.style.display = 'none';
+              }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        // Botón instalar app
+        const installBtn = document.getElementById('install-btn');
+        const iosModal = document.getElementById('ios-modal');
+        const iosClose = document.getElementById('ios-modal-close');
+        let deferredPrompt = null;
+
+        if (installBtn) {
+          installBtn.hidden = false;
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+          });
+          installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              await deferredPrompt.userChoice;
+              deferredPrompt = null;
+            } else if (iosModal) {
+              iosModal.hidden = false;
+            }
+          });
+        }
+        if (iosClose && iosModal) {
+          iosClose.addEventListener('click', () => iosModal.hidden = true);
+        }
+
+        // Copiar correo
+        const copyBtn = document.getElementById('copy-email-btn');
+        const copyLabel = document.getElementById('copy-email-label');
+        if (copyBtn && copyLabel) {
+          copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('pat-apat@pat-apat.org');
+            copyLabel.textContent = '¡Correo copiado!';
+            setTimeout(() => copyLabel.textContent = 'Copiar correo electrónico', 2500);
+          });
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js');
+      }
+    </script>
     <script src="./app.js"></script>
   </body>
 </html>
