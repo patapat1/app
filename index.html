@@ -392,24 +392,7 @@
         var newsList = document.getElementById('news-list');
         var newsStatus = document.getElementById('news-status');
         var refreshBtn = document.getElementById('refresh-news-btn');
-        var feedUrl = 'https://allorigins.win' + encodeURIComponent('https://pat-apat.org');
-
-        var fallbackNews = [
-          {
-            title: 'Esta Navidad, honrar a quienes faltan significa proteger a quienes siguen aquí',
-            date: 'Actualidad P(A)T',
-            summary: 'La seguridad vial también empieza en la sobremesa: normalizar el «hoy no conduces tú» y desmontar la prisa salva vidas.',
-            link: 'https://pat-apat.org',
-            image: './logopat.png'
-          },
-          {
-            title: '«¿Y si hubiéramos podido evitarlo?»: las víctimas de tráfico reclaman decisiones que salven vidas',
-            date: 'Día Mundial Víctimas de Tráfico',
-            summary: 'P(A)T recuerda que los siniestros de tráfico son evitables mediante infraestructuras seguras, legislación y atención integral.',
-            link: 'https://pat-apat.org',
-            image: './logopat.png'
-          }
-        ];
+        var wpApi = 'https://pat-apat.org' + '/wp-json/wp/v2/posts?_embed&per_page=6';
 
         function renderNews(items, statusText) {
           if (!newsList) return;
@@ -434,43 +417,29 @@
 
         function loadNews() {
           if (newsStatus) newsStatus.textContent = 'Cargando noticias de pat-apat.org...';
-          fetch(feedUrl)
+          fetch(wpApi)
             .then(function (res) { return res.json(); })
-            .then(function (wrapper) {
-              if (!wrapper || !wrapper.contents) throw new Error();
-              var parser = new DOMParser();
-              var xml = parser.parseFromString(wrapper.contents, 'text/xml');
-              var nodes = xml.querySelectorAll('item');
-              if (!nodes.length) throw new Error();
-
+            .then(function (posts) {
               var items = [];
-              for (var i = 0; i < Math.min(nodes.length, 6); i++) {
-                var node = nodes[i];
-                var titleEl = node.querySelector('title');
-                var linkEl = node.querySelector('link');
-                var dateEl = node.querySelector('pubDate');
-                var descEl = node.querySelector('description');
-                var contentEl = node.getElementsByTagName('content:encoded')[0];
-
-                var fullHtml = (contentEl ? contentEl.textContent : '') + (descEl ? descEl.textContent : '');
-                var imgMatch = fullHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
-                var imageUrl = imgMatch ? imgMatch[1] : '';
-
-                var rawDesc = descEl ? descEl.textContent : '';
-                var cleanText = rawDesc.replace(/<[^>]*>/g, '').replace(/\[&#8230;\]/g, '...').replace(/\s+/g, ' ').trim();
-
+              for (var i = 0; i < posts.length; i++) {
+                var p = posts[i];
+                var media = p._embedded && p._embedded['wp:featuredmedia'];
+                var imgUrl = (media && media[0] && media[0].source_url) ? media[0].source_url : '';
+                var tmp = document.createElement('div');
+                tmp.innerHTML = (p.excerpt && p.excerpt.rendered) ? p.excerpt.rendered : '';
+                var text = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
                 items.push({
-                  title: titleEl ? titleEl.textContent.trim() : 'Noticia P(A)T',
-                  date: dateEl ? new Date(dateEl.textContent).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
-                  summary: cleanText.slice(0, 175) + '...',
-                  link: linkEl ? linkEl.textContent.trim() : 'https://pat-apat.org',
-                  image: imageUrl
+                  title: p.title.rendered,
+                  date: new Date(p.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
+                  summary: text.slice(0, 175) + '...',
+                  link: p.link,
+                  image: imgUrl
                 });
               }
               renderNews(items, 'Noticias actualizadas en directo desde pat-apat.org.');
             })
             .catch(function () {
-              renderNews(fallbackNews, 'Noticias destacadas de la Asociación P(A)T.');
+              if (newsStatus) newsStatus.textContent = 'No se pudieron cargar las noticias ahora mismo.';
             });
         }
 
