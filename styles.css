@@ -1,16 +1,16 @@
 :root {
-  --navy-900: #0f2942;
-  --navy-800: #173a5e;
-  --navy-100: #e8eff6;
-  --warm-700: #a84e14;
-  --warm-600: #c25e1a;
-  --warm-50: #fff7ed;
+  --navy-900: #1b65a6;
+  --navy-800: #2b7ec1;
+  --navy-100: #e7f2fb;
+  --warm-700: #154e82;
+  --warm-600: #2b7ec1;
+  --warm-50: #f0f7fd;
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
   --text-main: #0f172a;
   --text-muted: #475569;
-  --border-subtle: #dce4ee;
-  --focus-ring: #c25e1a;
+  --border-subtle: #d5e3f0;
+  --focus-ring: #2b7ec1;
   --radius-card: 16px;
   --radius-btn: 12px;
   --nav-height: 68px;
