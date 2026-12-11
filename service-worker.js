@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pat-app-v2';
+const CACHE_NAME = 'pat-app-v9';
 const ASSETS = [
   './',
   './index.html',
